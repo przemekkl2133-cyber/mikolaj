@@ -1,0 +1,105 @@
+import streamlit as st
+import matplotlib.pyplot as plt
+import matplotlib.patches as patches
+
+def narysuj_mikolaja_z_prezentem():
+    """Rysuje stylizowaną postać Mikołaja z ciałem i prezentem."""
+
+    # Tworzymy figurę i osie Matplotlib
+    fig, ax = plt.subplots(figsize=(7, 12))
+    ax.set_aspect('equal')
+    ax.set_xlim(-10, 10)
+    ax.set_ylim(-12, 15)
+    ax.axis('off') # Ukrycie osi
+
+    # --- TŁO (Niebieskie) ---
+    ax.add_patch(patches.Rectangle((-10, -12), 20, 27, color='skyblue', zorder=-1))
+
+    # --- CZAPKA ---
+    ax.add_patch(patches.Rectangle((-4, 8), 8, 1, color='white')) # Futro
+    ax.add_patch(patches.Rectangle((-3, 9), 6, 2, color='red')) # Góra
+    ax.add_patch(patches.Circle((3, 11), 0.7, color='white')) # Pompon
+
+    # --- GŁOWA ---
+    ax.add_patch(patches.Rectangle((-3, 4), 6, 4, color='#FCD5B5'))
+
+    # --- ELEMENTY TWARZY ---
+    ax.add_patch(patches.Circle((-1.5, 6.5), 0.3, color='black')) # Lewe oko
+    ax.add_patch(patches.Circle((1.5, 6.5), 0.3, color='black')) # Prawe oko
+    ax.add_patch(patches.Circle((0, 5.5), 0.5, color='#E9967A')) # Nos
+    
+    # Wąsy
+    ax.add_patch(patches.Ellipse((-1.5, 4.5), 2.5, 1.2, angle=15, color='white'))
+    ax.add_patch(patches.Ellipse((1.5, 4.5), 2.5, 1.2, angle=-15, color='white'))
+
+    # --- BRODA ---
+    ax.add_patch(patches.Ellipse((0, 2), 7, 6, color='white', zorder=0))
+    ax.add_patch(patches.Rectangle((-2.5, 4), 5, 1, color='white', zorder=1))
+
+    # --- CIAŁO (STRÓJ) ---
+    ax.add_patch(patches.Rectangle((-5, -5), 10, 9, color='red')) # Tułów
+    ax.add_patch(patches.Rectangle((-4, 3.5), 8, 1, color='white')) # Futro na kołnierzu
+
+    # --- PASEK i GUZIKI ---
+    ax.add_patch(patches.Circle((0, 2.5), 0.4, color='gold')) # Guzik
+    ax.add_patch(patches.Circle((0, 0.5), 0.4, color='gold')) # Guzik
+    ax.add_patch(patches.Circle((0, -1.5), 0.4, color='gold')) # Guzik
+    ax.add_patch(patches.Rectangle((-5, -0.5), 10, 1.2, color='black')) # Czarny pasek
+    ax.add_patch(patches.Rectangle((-1.5, -0.75), 3, 1.7, color='gold')) # Złota klamra
+
+    # --- RAMIONA I DŁONIE ---
+    # Lewe ramię
+    ax.add_patch(patches.Rectangle((-8, 2), 3, 2, color='red'))
+    ax.add_patch(patches.Rectangle((-8.5, -1), 1.5, 3, color='red'))
+    ax.add_patch(patches.Rectangle((-9, -1.5), 2.5, 1, color='white')) # Mankiet
+    ax.add_patch(patches.Ellipse((-8.5, -2), 1.5, 1.5, color='white')) # Rękawiczka
+
+    # Prawe ramię (trzymające prezent)
+    ax.add_patch(patches.Rectangle((5, 2), 3, 2, color='red'))
+    ax.add_patch(patches.Rectangle((7, -1), 1.5, 3, color='red'))
+    ax.add_patch(patches.Rectangle((6.5, -1.5), 2.5, 1, color='white')) # Mankiet
+    
+    # Dłoń trzymająca prezent
+    ax.add_patch(patches.Ellipse((8.5, -2), 1.5, 1.5, color='white'))
+    
+    # --- PREZENT (Czerwony sześcian z złotą wstążką) ---
+    # Pozycja prezentu jest teraz bliżej prawej dłoni
+    prezent_x = 7.5
+    prezent_y = -3
+    prezent_rozmiar = 2.5
+    
+    # Kwadrat (podstawa prezentu)
+    ax.add_patch(patches.Rectangle((prezent_x, prezent_y), prezent_rozmiar, prezent_rozmiar, color='red'))
+    
+    # Pionowa wstążka
+    ax.add_patch(patches.Rectangle((prezent_x + prezent_rozmiar/2 - 0.2, prezent_y), 0.4, prezent_rozmiar, color='gold'))
+    
+    # Pozioma wstążka
+    ax.add_patch(patches.Rectangle((prezent_x, prezent_y + prezent_rozmiar/2 - 0.2), prezent_rozmiar, 0.4, color='gold'))
+
+    # --- NOGI I BUTY ---
+    ax.add_patch(patches.Rectangle((-3, -10.25), 2.5, 5.25, color='black')) # Lewa noga
+    ax.add_patch(patches.Rectangle((0.5, -10.25), 2.5, 5.25, color='black')) # Prawa noga
+    ax.add_patch(patches.Rectangle((-4, -12), 3, 1.75, color='black')) # Lewy but
+    ax.add_patch(patches.Rectangle((1, -12), 3, 1.75, color='black')) # Prawy but
+
+    # Tytuł dla Matplotlib
+    ax.set_title("Wesoły Mikołaj! 🎁", fontsize=16)
+    
+    # Zwracamy figurę, aby Streamlit mógł ją wyświetlić
+    return fig
+
+# --- Główna funkcja Streamlit ---
+def main():
+    st.set_page_config(page_title="Mikołaj w Streamlit", layout="centered")
+    st.title("🎅 Mikołaj w Streamlit")
+    st.write("Oto Mikołaj narysowany za pomocą biblioteki Matplotlib i wyświetlony przez Streamlit. Teraz trzyma prezent!")
+    
+    # Wyświetlenie figury Matplotlib
+    figura = narysuj_mikolaja_z_prezentem()
+    st.pyplot(figura)
+    
+    st.caption("Kod źródłowy został zoptymalizowany dla środowiska Streamlit.")
+
+if __name__ == "__main__":
+    main()
